@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Padmodaya Secondary School, Ramshah Path, Kathmandu — Complete School Management Web Application" />
+  <title>Padmodaya Secondary School — School Management Portal</title>
+  <link rel="icon" href="assets/school-logo.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Mobile backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Deep forest emerald sidebar / drawer -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary school navigation">
+      <div class="sidebar-brand">
+        <img id="brand-logo" src="assets/school-logo.jpg" alt="Padmodaya Secondary School crest" class="brand-logo" width="38" height="38" />
+        <div class="brand-text">
+          <span class="brand-name">Padmodaya Secondary</span>
+          <span class="brand-sub">Ramshah Path, Kathmandu</span>
+        </div>
+        <button id="sidebar-close" type="button" class="icon-btn sidebar-close" aria-label="Close navigation menu">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav" aria-label="School modules"></nav>
+
+      <div class="sidebar-footer">
+        <button id="profile-switcher-btn" type="button" class="profile-btn" aria-haspopup="dialog" aria-controls="profile-dialog">
+          <span id="profile-avatar" class="profile-avatar" aria-hidden="true">SK</span>
+          <span class="profile-meta">
+            <span id="profile-name" class="profile-name">Sunil Kumar Kharel</span>
+            <span id="profile-role" class="profile-email">Principal · Admin</span>
+          </span>
+          <span class="profile-chev" data-icon="chevrons-up-down"></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-open" type="button" class="icon-btn menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+            <span data-icon="menu"></span>
+          </button>
+          <div class="topbar-title-group">
+            <span id="topbar-breadcrumb" class="topbar-breadcrumb">Padmodaya · 2083 B.S.</span>
+            <h1 id="page-title" class="topbar-title">Home</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="date-pill" id="nepali-date-pill" title="Current school session">
+            <span data-icon="calendar"></span>
+            <span>Poush 16, 2083</span>
+          </span>
+          <button id="search-open-btn" type="button" class="topbar-search-btn" aria-label="Search students, pages, fees, notices">
+            <span data-icon="search"></span>
+            <span class="search-placeholder">Search school…</span>
+            <kbd class="search-kbd">/</kbd>
+          </button>
+          <button id="quick-notice-btn" type="button" class="icon-btn" aria-label="Notice Board" title="Notice Board">
+            <span data-icon="bell"></span>
+            <span class="notif-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <!-- Dynamic views render here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Emerald Quick Chat Button -->
+  <button id="chat-fab" type="button" class="chat-fab" aria-label="Open School Quick Chat and Help" title="Quick Chat & Help">
+    <span data-icon="message-square"></span>
+  </button>
+
+  <!-- Floating Mobile Bottom Navigation Pill (matches screenshot) -->
+  <nav class="bottom-nav" aria-label="Quick navigation">
+    <button type="button" class="bottom-nav-item is-active" data-route="home">
+      <span class="bn-icon" data-icon="home"></span>
+      <span class="bn-label">Home</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-route="students-directory">
+      <span class="bn-icon" data-icon="users"></span>
+      <span class="bn-label">Students</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-route="attendance-student">
+      <span class="bn-icon" data-icon="clipboard-check"></span>
+      <span class="bn-label">Attendance</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-route="accounts-fees">
+      <span class="bn-icon" data-icon="banknote"></span>
+      <span class="bn-label">Fees</span>
+    </button>
+    <button type="button" class="bottom-nav-item" id="bottom-menu-btn" aria-label="Open full menu">
+      <span class="bn-icon" data-icon="menu"></span>
+      <span class="bn-label">Menu</span>
+    </button>
+  </nav>
+
+  <!-- Global Search Dialog -->
+  <dialog id="search-dialog" class="modal-dialog modal-search" closedby="any" aria-labelledby="search-dialog-title">
+    <div class="modal-header">
+      <h1 id="search-dialog-title" class="modal-title">Quick Search</h1>
+      <button type="button" class="icon-btn" data-dialog-close aria-label="Close search"><span data-icon="x"></span></button>
+    </div>
+    <div class="modal-body">
+      <label class="search-input-wrap">
+        <span data-icon="search"></span>
+        <input id="global-search-input" type="search" placeholder="Search students, menu pages, staff, notices…" autocomplete="off" autofocus />
+      </label>
+      <div id="global-search-results" class="search-results"></div>
+    </div>
+  </dialog>
+
+  <!-- General Action Modal (Collect Fee, Add Student, New Notice, Receipt, etc.) -->
+  <dialog id="action-dialog" class="modal-dialog" closedby="any" aria-labelledby="action-dialog-title">
+    <div class="modal-header">
+      <h1 id="action-dialog-title" class="modal-title">Action</h1>
+      <button type="button" class="icon-btn" data-dialog-close aria-label="Close dialog"><span data-icon="x"></span></button>
+    </div>
+    <div id="action-dialog-body" class="modal-body"></div>
+  </dialog>
+
+  <!-- Role / Profile Switcher Dialog -->
+  <dialog id="profile-dialog" class="modal-dialog modal-sm" closedby="any" aria-labelledby="profile-dialog-title">
+    <div class="modal-header">
+      <h1 id="profile-dialog-title" class="modal-title">Switch Account View</h1>
+      <button type="button" class="icon-btn" data-dialog-close aria-label="Close"><span data-icon="x"></span></button>
+    </div>
+    <div class="modal-body" id="profile-dialog-body"></div>
+  </dialog>
+
+  <!-- Quick School Chat / Helper Dialog -->
+  <dialog id="chat-dialog" class="modal-dialog modal-chat" closedby="any" aria-labelledby="chat-dialog-title">
+    <div class="modal-header">
+      <div class="chat-title-wrap">
+        <span class="chat-avatar-badge" data-icon="message-square"></span>
+        <div>
+          <h1 id="chat-dialog-title" class="modal-title">School Help &amp; Staff Chat</h1>
+          <p class="modal-subtitle">Padmodaya Secondary · Local Demo</p>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" data-dialog-close aria-label="Close chat"><span data-icon="x"></span></button>
+    </div>
+    <div id="chat-messages" class="chat-messages"></div>
+    <form id="chat-form" class="chat-form">
+      <input id="chat-input" type="text" placeholder="Type a note or question for staff…" autocomplete="off" />
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    </form>
+  </dialog>
+
+  <!-- Toast notifications -->
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="icons.js"></script>
+  <script src="data.js"></script>
+  <script src="views-core.js"></script>
+  <script src="views-academics.js"></script>
+  <script src="views-campus.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
