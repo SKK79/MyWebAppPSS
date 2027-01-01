@@ -94,7 +94,8 @@ window.NAV_SECTIONS = [
       { id: "staff-jobs", label: "Jobs", icon: "briefcase" },
       { id: "staff-profile-changes", label: "Profile Changes", icon: "user" },
       { id: "staff-leave-requests", label: "Leave Requests", icon: "calendar" },
-      { id: "staff-roles", label: "Roles & Access", icon: "shield-plus" }
+      { id: "staff-roles", label: "Roles & Access", icon: "shield-plus" },
+      { id: "super-admin", label: "Super Admin", icon: "shield-plus" }
     ]
   },
   {
@@ -233,7 +234,7 @@ window.DEFAULT_DATA = {
   },
   activeProfileId: "principal",
   profiles: [
-    { id: "principal", name: "Sunil Kumar Kharel", initials: "SK", role: "Principal · Admin", email: "teacher@example.com" },
+    { id: "principal", name: "Sunil Kumar Kharel", initials: "SK", role: "Principal · Super Admin", email: "sunilkumarkharel@padmodayaschool.edu.np" },
     { id: "teacher", name: "Kamala Sharma", initials: "KS", role: "Class Teacher · Grade 10 A", email: "kamala.sharma@padmodaya.edu.np" },
     { id: "accountant", name: "Rajesh Joshi", initials: "RJ", role: "Accounts Officer", email: "accounts@padmodaya.edu.np" }
   ],
@@ -257,21 +258,21 @@ window.DEFAULT_DATA = {
     { name: "Grade 12 Mgmt", count: 96, sections: ["A", "B"] }
   ],
   students: [
-    { id: "PSS-1001", name: "Aarav Shrestha", grade: "Grade 10", section: "A", roll: 1, gender: "Male", guardian: "Hari Shrestha", phone: "9800000001", due: 0, status: "Active", scholarship: "None" },
-    { id: "PSS-1002", name: "Prisha Maharjan", grade: "Grade 10", section: "A", roll: 2, gender: "Female", guardian: "Ramesh Maharjan", phone: "9800000002", due: 4500, status: "Active", scholarship: "Merit 25%" },
-    { id: "PSS-1003", name: "Rohan Tamang", grade: "Grade 10", section: "A", roll: 3, gender: "Male", guardian: "Bikash Tamang", phone: "9800000003", due: 0, status: "Active", scholarship: "None" },
-    { id: "PSS-1004", name: "Sneha Gurung", grade: "Grade 10", section: "A", roll: 4, gender: "Female", guardian: "Maya Gurung", phone: "9800000004", due: 2800, status: "Active", scholarship: "None" },
-    { id: "PSS-1005", name: "Bibek Adhikari", grade: "Grade 10", section: "A", roll: 5, gender: "Male", guardian: "Shankar Adhikari", phone: "9800000005", due: 0, status: "Active", scholarship: "Staff Child" },
-    { id: "PSS-1006", name: "Anisha Karki", grade: "Grade 10", section: "A", roll: 6, gender: "Female", guardian: "Deepak Karki", phone: "9800000006", due: 6200, status: "Active", scholarship: "None" },
-    { id: "PSS-1007", name: "Suyog Thapa", grade: "Grade 10", section: "A", roll: 7, gender: "Male", guardian: "Nabin Thapa", phone: "9800000007", due: 0, status: "Active", scholarship: "None" },
-    { id: "PSS-1008", name: "Kripa Poudel", grade: "Grade 10", section: "A", roll: 8, gender: "Female", guardian: "Sita Poudel", phone: "9800000008", due: 1500, status: "Active", scholarship: "Sibling 10%" },
-    { id: "PSS-0901", name: "Nischal Rai", grade: "Grade 9", section: "A", roll: 1, gender: "Male", guardian: "Dinesh Rai", phone: "9800000009", due: 3500, status: "Active", scholarship: "None" },
-    { id: "PSS-0902", name: "Diya Bajracharya", grade: "Grade 9", section: "A", roll: 2, gender: "Female", guardian: "Subash Bajracharya", phone: "9800000010", due: 0, status: "Active", scholarship: "None" },
-    { id: "PSS-0801", name: "Aayush Khadka", grade: "Grade 8", section: "B", roll: 4, gender: "Male", guardian: "Pradip Khadka", phone: "9800000011", due: 5000, status: "Active", scholarship: "None" },
-    { id: "PSS-0802", name: "Kritika Basnet", grade: "Grade 8", section: "B", roll: 5, gender: "Female", guardian: "Gita Basnet", phone: "9800000012", due: 0, status: "Active", scholarship: "Merit 50%" },
-    { id: "PSS-0701", name: "Samir Magar", grade: "Grade 7", section: "A", roll: 9, gender: "Male", guardian: "Kiran Magar", phone: "9800000013", due: 2400, status: "Active", scholarship: "None" },
-    { id: "PSS-1101", name: "Manisha Shakya", grade: "Grade 11 Sci", section: "A", roll: 1, gender: "Female", guardian: "Rajan Shakya", phone: "9800000014", due: 9500, status: "Active", scholarship: "None" },
-    { id: "PSS-1201", name: "Pratik Regmi", grade: "Grade 12 Sci", section: "A", roll: 3, gender: "Male", guardian: "Bishnu Regmi", phone: "9800000015", due: 0, status: "Active", scholarship: "Merit 25%" }
+    { id: "PSS-1001", name: "Aarav Shrestha", grade: "Grade 10", section: "A", roll: 1, gender: "Male", guardian: "Hari Shrestha", phone: "9841223344", due: 0, status: "Active", scholarship: "None" },
+    { id: "PSS-1002", name: "Prisha Maharjan", grade: "Grade 10", section: "A", roll: 2, gender: "Female", guardian: "Ramesh Maharjan", phone: "9851001122", due: 4500, status: "Active", scholarship: "Merit 25%" },
+    { id: "PSS-1003", name: "Rohan Tamang", grade: "Grade 10", section: "A", roll: 3, gender: "Male", guardian: "Bikash Tamang", phone: "9849112233", due: 0, status: "Active", scholarship: "None" },
+    { id: "PSS-1004", name: "Sneha Gurung", grade: "Grade 10", section: "A", roll: 4, gender: "Female", guardian: "Maya Gurung", phone: "9813445566", due: 2800, status: "Active", scholarship: "None" },
+    { id: "PSS-1005", name: "Bibek Adhikari", grade: "Grade 10", section: "A", roll: 5, gender: "Male", guardian: "Shankar Adhikari", phone: "9841778899", due: 0, status: "Active", scholarship: "Staff Child" },
+    { id: "PSS-1006", name: "Anisha Karki", grade: "Grade 10", section: "A", roll: 6, gender: "Female", guardian: "Deepak Karki", phone: "9803123456", due: 6200, status: "Active", scholarship: "None" },
+    { id: "PSS-1007", name: "Suyog Thapa", grade: "Grade 10", section: "A", roll: 7, gender: "Male", guardian: "Nabin Thapa", phone: "9841556677", due: 0, status: "Active", scholarship: "None" },
+    { id: "PSS-1008", name: "Kripa Poudel", grade: "Grade 10", section: "A", roll: 8, gender: "Female", guardian: "Sita Poudel", phone: "9851234567", due: 1500, status: "Active", scholarship: "Sibling 10%" },
+    { id: "PSS-0901", name: "Nischal Rai", grade: "Grade 9", section: "A", roll: 1, gender: "Male", guardian: "Dinesh Rai", phone: "9842334455", due: 3500, status: "Active", scholarship: "None" },
+    { id: "PSS-0902", name: "Diya Bajracharya", grade: "Grade 9", section: "A", roll: 2, gender: "Female", guardian: "Subash Bajracharya", phone: "9841990011", due: 0, status: "Active", scholarship: "None" },
+    { id: "PSS-0801", name: "Aayush Khadka", grade: "Grade 8", section: "B", roll: 4, gender: "Male", guardian: "Pradip Khadka", phone: "9818223311", due: 5000, status: "Active", scholarship: "None" },
+    { id: "PSS-0802", name: "Kritika Basnet", grade: "Grade 8", section: "B", roll: 5, gender: "Female", guardian: "Gita Basnet", phone: "9849009988", due: 0, status: "Active", scholarship: "Merit 50%" },
+    { id: "PSS-0701", name: "Samir Magar", grade: "Grade 7", section: "A", roll: 9, gender: "Male", guardian: "Kiran Magar", phone: "9860112244", due: 2400, status: "Active", scholarship: "None" },
+    { id: "PSS-1101", name: "Manisha Shakya", grade: "Grade 11 Sci", section: "A", roll: 1, gender: "Female", guardian: "Rajan Shakya", phone: "9851144778", due: 9500, status: "Active", scholarship: "None" },
+    { id: "PSS-1201", name: "Pratik Regmi", grade: "Grade 12 Sci", section: "A", roll: 3, gender: "Male", guardian: "Bishnu Regmi", phone: "9841335577", due: 0, status: "Active", scholarship: "Merit 25%" }
   ],
   attendance: {
     "2083-09-16": {
@@ -293,14 +294,14 @@ window.DEFAULT_DATA = {
     }
   },
   staff: [
-    { id: "ST-01", name: "Sunil Kumar Kharel", role: "Principal", dept: "Administration", phone: "9800000016", status: "Present" },
-    { id: "ST-02", name: "Kamala Sharma", role: "Senior Science Teacher", dept: "Science", phone: "9800000017", status: "Present" },
-    { id: "ST-03", name: "Rajesh Joshi", role: "Accounts Officer", dept: "Accounts", phone: "9800000018", status: "Present" },
-    { id: "ST-04", name: "Bina Tuladhar", role: "Mathematics Teacher", dept: "Mathematics", phone: "9800000019", status: "Present" },
-    { id: "ST-05", name: "Prakash Lama", role: "English Teacher", dept: "Languages", phone: "9800000020", status: "Leave" },
-    { id: "ST-06", name: "Sabina Bhandari", role: "Librarian", dept: "Library", phone: "9800000021", status: "Present" },
-    { id: "ST-07", name: "Dipendra Yadav", role: "Computer Science", dept: "ICT", phone: "9800000022", status: "Late" },
-    { id: "ST-08", name: "Mina Neupane", role: "School Nurse", dept: "Health", phone: "9800000023", status: "Present" }
+    { id: "ST-01", name: "Sunil Kumar Kharel", role: "Principal", dept: "Administration", phone: "9851099001", status: "Present" },
+    { id: "ST-02", name: "Kamala Sharma", role: "Senior Science Teacher", dept: "Science", phone: "9841221100", status: "Present" },
+    { id: "ST-03", name: "Rajesh Joshi", role: "Accounts Officer", dept: "Accounts", phone: "9841882233", status: "Present" },
+    { id: "ST-04", name: "Bina Tuladhar", role: "Mathematics Teacher", dept: "Mathematics", phone: "9851034567", status: "Present" },
+    { id: "ST-05", name: "Prakash Lama", role: "English Teacher", dept: "Languages", phone: "9849776655", status: "Leave" },
+    { id: "ST-06", name: "Sabina Bhandari", role: "Librarian", dept: "Library", phone: "9860443322", status: "Present" },
+    { id: "ST-07", name: "Dipendra Yadav", role: "Computer Science", dept: "ICT", phone: "9841559922", status: "Late" },
+    { id: "ST-08", name: "Mina Neupane", role: "School Nurse", dept: "Health", phone: "9813778844", status: "Present" }
   ],
   admissions: [
     { id: "ADM-101", name: "TEST APPLICATION", targetGrade: "Grade 10", guardian: "—", phone: "—", status: "Pending Review", date: "Poush 16" },
@@ -309,10 +310,10 @@ window.DEFAULT_DATA = {
     { id: "ADM-104", name: "RAM SHARMA", targetGrade: "Grade 11 Mgmt", guardian: "—", phone: "—", status: "Pending Review", date: "Poush 16" }
   ],
   notices: [
-    { id: "N-01", title: "Notice", author: "Sample Admin", audience: "All Students & Parents", date: "December 28, 2026", body: "Notice" },
-    { id: "N-02", title: "अति आवश्यक सूचना - मत्स्येन्द्रनाथको भोटो देखाउने", author: "Sample Admin", audience: "All Students & Parents", date: "May 30, 2025", body: "अति आवश्यक सूचना - मत्स्येन्द्रनाथको भोटो देखाउने" },
-    { id: "N-03", title: "दिवा सत्रको कक्षाहरु 11:15 बजेबाट हुने", author: "Sample Admin", audience: "All Students & Parents", date: "May 8, 2025", body: "दिवा सत्रको कक्षाहरु 11:15 बजेबाट हुने" },
-    { id: "N-04", title: "Class 11 Third Terminal Exam Routine", author: "Sample Admin", audience: "All Students & Parents", date: "February 27, 2025", body: "Class 11 Third Terminal Exam Routine" }
+    { id: "N-01", title: "Notice", author: "Er. Kamal Shrestha", audience: "All Students & Parents", date: "December 28, 2026", body: "Notice" },
+    { id: "N-02", title: "अति आवश्यक सूचना - मत्स्येन्द्रनाथको भोटो देखाउने", author: "Er. Kamal Shrestha", audience: "All Students & Parents", date: "May 30, 2025", body: "अति आवश्यक सूचना - मत्स्येन्द्रनाथको भोटो देखाउने" },
+    { id: "N-03", title: "दिवा सत्रको कक्षाहरु 11:15 बजेबाट हुने", author: "Er. Kamal Shrestha", audience: "All Students & Parents", date: "May 8, 2025", body: "दिवा सत्रको कक्षाहरु 11:15 बजेबाट हुने" },
+    { id: "N-04", title: "Class 11 Third Terminal Exam Routine", author: "Er. Kamal Shrestha", audience: "All Students & Parents", date: "February 27, 2025", body: "Class 11 Third Terminal Exam Routine" }
   ],
   routineToday: [
     { group: "Morning Shift (Science & Labs)", rows: [
@@ -396,11 +397,11 @@ window.DEFAULT_DATA = {
     { sender: "Sunil Kumar Kharel", text: "Great! Please remind Grade 10 parents about Saturday's SEE meeting.", out: true }
   ],
   myLeave: [
-    { id: "ML-1", type: "Annual Leave (Casual Leave)", date: "30 Ashadh 2083", days: 1, reason: "Sample reason", status: "Approved" },
-    { id: "ML-2", type: "Annual Leave (Casual Leave)", date: "17 Baishakh 2083", days: 1, reason: "Sample reason", status: "Approved" },
-    { id: "ML-3", type: "Annual Leave (Casual Leave)", date: "26 Magh 2082", days: 1, reason: "Sample reason", status: "Approved" },
-    { id: "ML-4", type: "Annual Leave (Casual Leave)", date: "25 Magh 2082", days: 1, reason: "Sample reason", status: "Approved" },
-    { id: "ML-5", type: "Annual Leave (Casual Leave)", date: "15 Mangsir 2082", days: 1, reason: "Sample reason", status: "Approved" },
+    { id: "ML-1", type: "Annual Leave (Casual Leave)", date: "30 Ashadh 2083", days: 1, reason: "Health Check Up", status: "Approved" },
+    { id: "ML-2", type: "Annual Leave (Casual Leave)", date: "17 Baishakh 2083", days: 1, reason: "headache", status: "Approved" },
+    { id: "ML-3", type: "Annual Leave (Casual Leave)", date: "26 Magh 2082", days: 1, reason: "viral infection ????", status: "Approved" },
+    { id: "ML-4", type: "Annual Leave (Casual Leave)", date: "25 Magh 2082", days: 1, reason: "viral infection", status: "Approved" },
+    { id: "ML-5", type: "Annual Leave (Casual Leave)", date: "15 Mangsir 2082", days: 1, reason: "cold and flu", status: "Approved" },
     { id: "ML-6", type: "Annual Leave (Casual Leave)", date: "10 Kartik 2082", days: 1, reason: "Sample entry (replace)", status: "Approved" },
     { id: "ML-7", type: "Annual Leave (Casual Leave)", date: "5 Ashwin 2082", days: 1, reason: "Sample entry (replace)", status: "Approved" },
     { id: "ML-8", type: "Annual Leave (Casual Leave)", date: "20 Bhadra 2082", days: 1, reason: "Sample entry (replace)", status: "Approved" },

@@ -35,7 +35,7 @@ window.VIEWS.home = function () {
       <span class="hm-grow"><strong>Finish your profile, ${profilePercent()}%</strong><small>Next: About you. It takes a few minutes.</small></span>
       <button type="button" class="icon-btn" data-action="dismiss-setup" aria-label="Dismiss">${icon("x")}</button>
     </div>`}
-    ${card("store-orders", "store", "<strong>2 orders wait for you</strong><small>Approve: 2 RJ45 Jack, Sample Admin</small>")}
+    ${card("store-orders", "store", "<strong>2 orders wait for you</strong><small>Approve: 2 RJ45 Jack, Er. Kamal Shrestha</small>")}
     ${card("canteen-today", "utensils", "<small>Canteen, sold today</small><strong class='hm-big'>Rs 1,100</strong><small>15 orders. Rs 690 in the khatas</small>", "<span class='hm-spark'></span>")}
     ${card("my-exam-duties", "users", "<strong>Exam duty: 302</strong><small>Today, 11:00-14:00</small>")}
     <div class="chip-row">
@@ -247,7 +247,10 @@ window.VIEWS["accounts-receipts"] = function () {
   `;
 };
 
-window.SD_UI = { section: "All", issue: "", key: "name", dir: 1, page: 1, size: 50, quick: false, school: "k10", session: true, status: "Any", grid: false, hide: [] };
+window.SD_CLASSES = ["LKG", "UKG", ...Array.from({ length: 10 }, (_, i) => `Grade ${i + 1}`)];
+window.SD_SECTIONS = ["A", "B", "C", "D", "E", "F", "G"];
+window.SD_SESSIONS = Array.from({ length: 26 }, (_, i) => String(2070 + i));
+window.SD_UI = { year: "2083", section: "All", issue: "", key: "name", dir: 1, page: 1, size: 50, quick: false, school: "k10", session: true, status: "Any", grid: false, hide: [] };
 
 window.VIEWS["students-directory"] = function () {
   const person = window.STATE.students.find(s => s.id === window.SD_PROFILE);
@@ -262,7 +265,8 @@ window.VIEWS["students-directory"] = function () {
     photo: ["No photo", s => !s.photo],
     dup: ["Duplicate roll", s => s.roll && seen[slot(s)] > 1]
   };
-  const list = all.filter(s => (ui.school === "All" || !/Grade 1[12]/.test(s.grade))
+  const inSession = s => !ui.session || (s.session || "2083") === ui.year;
+  const list = all.filter(s => inSession(s) && (ui.school === "All" || !/Grade 1[12]/.test(s.grade))
     && (ui.status === "Any" || s.status === ui.status)
     && (grade === "All" || s.grade === grade)
     && (ui.section === "All" || s.section === ui.section)
@@ -283,7 +287,7 @@ window.VIEWS["students-directory"] = function () {
   const btn = (act, label, on, extra = "") => `<button type="button" class="sd-btn ${on ? "is-on" : ""}" data-action="${act}" ${extra}>${label}</button>`;
   const sel = (id, label, options, off) => `<select id="${id}" class="sd-btn ${off ? "" : "sd-sel"}" aria-label="${label}" ${off ? "disabled" : ""}>${options}</select>`;
   const pick = (value, now, text) => `<option value="${value}" ${value === now ? "selected" : ""}>${text}</option>`;
-  const stats = [["In this session", all.length], ["Boys", count("Male")], ["Girls", count("Female")], ["Gender not recorded", all.length - count("Male") - count("Female")],
+  const stats = [["In this session", all.filter(inSession).length], ["Boys", count("Male")], ["Girls", count("Female")], ["Gender not recorded", all.length - count("Male") - count("Female")],
     ["New this session", all.filter(s => Number(s.id.split("-")[1]) > 1300).length], ["Disabled accounts", n("Disabled")]];
   const warn = Object.entries(issues).map(([k, [t, test]]) => btn("sd-issue", `${t} <b>${all.filter(test).length}</b>`, ui.issue === k, `data-issue="${k}" aria-pressed="${ui.issue === k}"`)).join("");
 
@@ -300,11 +304,11 @@ window.VIEWS["students-directory"] = function () {
     <section class="sd-panel">
       <div class="sd-bar">
         <input id="student-search-input" class="sd-btn sd-search" type="search" placeholder="🔍 Search name, roll, reg. ID or phone    /" aria-label="Search students" value="${esc(f.studentQuery || "")}" />
-        ${sel("sd-school", "School", pick("k10", ui.school, "🎓 School K-10") + pick("All", ui.school, "🎓 All schools"))}
-        ${sel("sd-session", "Session", "<option>📅 Session 2083</option>")}
+        ${sel("sd-school", "Faculty", pick("k10", ui.school, "🎓 School K-10") + pick("All", ui.school, "🎓 All faculties"))}
+        ${sel("sd-session", "Session", pick("All", ui.session ? ui.year : "All", "📅 All sessions") + SD_SESSIONS.map(y => pick(y, ui.session ? ui.year : "All", `📅 Session ${y}`)).join(""))}
         ${sel("sd-chosen", "Chosen session", "<option>👥 Chosen session</option>", true)}
-        <select id="student-grade-filter" class="sd-btn" aria-label="Class">${opts(all.map(s => s.grade), grade, "📘 All classes")}</select>
-        <select id="sd-section" class="sd-btn" aria-label="Section">${opts(all.map(s => s.section), ui.section, "▦ All sections")}</select>
+        <select id="student-grade-filter" class="sd-btn" aria-label="Class">${opts(ui.school === "k10" ? SD_CLASSES : [...SD_CLASSES, ...all.map(s => s.grade)], grade, "📘 All classes")}</select>
+        <select id="sd-section" class="sd-btn" aria-label="Section">${opts(SD_SECTIONS, ui.section, "▦ All sections")}</select>
       </div>
       <div class="sd-bar">
         <select id="sd-status" class="sd-btn" aria-label="Status">${pick("Any", ui.status, "⚪ Any status") + ["Active", "Disabled", "Past"].map(x => pick(x, ui.status, x)).join("")}</select>
@@ -314,7 +318,7 @@ window.VIEWS["students-directory"] = function () {
         ${btn("sd-past", "🕘 Past students", ui.status === "Past")}${btn("sd-disabled", `🚫 Disabled ${n("Disabled")}`, ui.status === "Disabled")}
         <span class="sd-warns"><b>⚠ Needs attention</b>${warn}</span>
         ${ui.school === "k10" ? btn("sd-untag", "School K-10 ✕", false, 'data-tag="school"') : ""}
-        ${ui.session ? btn("sd-untag", "Session 2083 ✕", false, 'data-tag="session"') : ""}
+        ${ui.session ? btn("sd-untag", `Session ${ui.year} ✕`, false, 'data-tag="session"') : ""}
       </div>
       <div class="sd-bar">${btn("sd-clear", "Clear all")}
         <span class="sd-right"><span>${list.length} students</span>

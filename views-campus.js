@@ -317,10 +317,10 @@ window.VIEWS["my-leave"] = function () {
 
 // My Work → My Exam Duties (days are in Poush 2083; 16 Poush = 31 Dec 2026)
 window.EXAM_DUTIES = [
-  { day: 16, room: "302", help: "Helper One", items: ["2|Mathematics|1", "3|Mathematics|2", "4|Mathematics|1", "6B|Mathematics|1", "7B|Mathematics|14", "8A|Mathematics|1", "9A|Mathematics|14", "10A|Mathematics|3", "LKG|Mathematics|2"] },
-  { day: 19, room: "301", help: "Helper Two", items: ["9A|Social Studies|2"] },
-  { day: 20, room: "Room 2", help: "Helper Three", items: ["6B|Health, Physical and Creative Arts|1", "9A|Optional-I Economics|14", "9A|Optional-I Mathematics|14"] },
-  { day: 22, room: "305", help: "Helper Four", items: ["8|Optional Mathematics|14", "8|Social Studies & Human Value Edu.|14", "9|Optional-II Computer Science|1"] }
+  { day: 16, room: "302", help: "Sudarshan Simkhada", items: ["2|Mathematics|1", "3|Mathematics|2", "4|Mathematics|1", "6B|Mathematics|1", "7B|Mathematics|14", "8A|Mathematics|1", "9A|Mathematics|14", "10A|Mathematics|3", "LKG|Mathematics|2"] },
+  { day: 19, room: "301", help: "INU PAHADI", items: ["9A|Social Studies|2"] },
+  { day: 20, room: "Room 2", help: "Ramchandra Pokharel", items: ["6B|Health, Physical and Creative Arts|1", "9A|Optional-I Economics|14", "9A|Optional-I Mathematics|14"] },
+  { day: 22, room: "305", help: "Upendra Bohara", items: ["8|Optional Mathematics|14", "8|Social Studies & Human Value Edu.|14", "9|Optional-II Computer Science|1"] }
 ];
 
 window.VIEWS["my-exam-duties"] = function () {
@@ -529,7 +529,7 @@ window.VIEWS["my-profile"] = function () {
         </label>
         <div class="pf-grow"><h2 class="greeting-title">${esc(u.name)}</h2>
           <p class="lb-muted">admin · ${esc(window.STATE.school.name)}</p>
-          <p class="lb-muted">${esc(u.phone || "9800000000")} · ${esc(u.email)}</p></div>
+          <p class="lb-muted">${esc(u.phone || "9766388756")} · ${esc(u.email)}</p></div>
         <div class="pf-finish">
           <div class="progress-ring" style="--pct:${pct}"><div class="progress-ring-inner">${pct}%</div></div>
           <div><strong>Finish your profile</strong><br><button class="btn btn-primary" data-action="pf-continue">Continue</button></div>
@@ -766,7 +766,7 @@ window.admTable = function () {
     ${page(ui.page - 1, "‹", ui.page === 1)}${Array.from({ length: pages }, (_, i) => page(i + 1, i + 1)).join("")}${page(ui.page + 1, "›", ui.page === pages)}</span></div></div>`;
 };
 window.admRequests = function () {
-  const ui = window.AR, link = "https://example.com/admissionform";
+  const ui = window.AR, link = "https://aicup.online/admissionform/1";
   const tab = (id, t) => `<button type="button" class="${ui.tab === id ? "is-on" : ""}" data-action="ar-tab" data-tab="${id}">${t}</button>`;
   const head = `<div class="sf-tabs ar-tabs">${tab("req", "👤 Admission Requests")}${tab("mail", "✉️ Admission Email")}</div>`;
   if (ui.tab === "mail") return `<div class="sd-page">${head}<form id="ar-mail-form" class="sf-card"><h3><span>Admission email</span></h3>
@@ -893,7 +893,7 @@ window.SF = { q: "", group: "All" };
 window.SF_ROLES = { "Class Teacher": "Teaches", Accountant: "Office and support", Nurse: "Office and support", Administrator: "Leads the school", Principal: "Leads the school", "Vice Principal": "Leads the school", Teacher: "Other roles", Staff: "Other roles", "Canteen Manager": "Other roles" };
 const SF_GROUPS = ["Teaches", "Office and support", "Leads the school", "Other roles"];
 window.sfList = () => window.STATE.staffList || [
-  { id: "S-0", name: "Sunil Kumar Kharel", mobile: "9800000000", role: "Administrator", classes: "Class VI - A", you: true },
+  { id: "S-0", name: "Sunil Kumar Kharel", mobile: "9766388756", role: "Administrator", classes: "Class VI - A", you: true },
   ...[["Sample Teacher One", "Class Teacher", "Class I"], ["Sample Teacher Two", "Class Teacher", "Class VI - B"], ["Sample Teacher Three", "Class Teacher", ""], ["Sample Accountant", "Accountant", ""], ["Sample Nurse", "Nurse", ""], ["Sample Principal", "Principal", ""], ["Sample Vice Principal", "Vice Principal", ""], ["Sample Teacher Four", "Teacher", "Class VII - A"], ["Sample Teacher Five", "Teacher", "Class Science-11 A, Class Science-12 A"], ["Sample Helper", "Staff", ""], ["Sample Canteen Manager", "Canteen Manager", ""]]
     .map(([name, role, classes], i) => ({ id: `S-${i + 1}`, name, role, classes, mobile: `98000001${String(i).padStart(2, "0")}` }))
 ];
@@ -927,14 +927,22 @@ const SF_CARDS = [
   ["TEACHES", ["📖|Teacher|Attendance, homework and marks of their own classes.", "👥|Class Teacher|A teacher who also looks after one class.", "📋|Exam Coordinator|Runs exams and results for the whole school.", "🧑‍💼|Incharge|Looks after classes, conduct and leave."]],
   ["OFFICE AND SUPPORT", ["💵|Accountant|Fees, receipts and accounts.", "🧾|Sub Accountant|Enters fees and receipts. Cannot delete.", "🩺|Nurse|Finds any student and writes health notes.", "🚪|Gate Keeper|Finds any student and marks late arrival.", "🛠️|Peon / Helper|Notices and their own leave."]],
   ["LEADS THE SCHOOL", ["🛡️|Administrator|Opens and changes everything.", "🏛️|Principal|Opens and changes everything. Gets leave requests.", "🤝|Vice Principal|All of teaching, and can look at fees.", "🔗|School Coordinator|All of teaching for the whole school.", "🎓|Plus 2 Coordinator|All of teaching for +2."]],
-  ["MADE BY YOUR SCHOOL", ["🍽️|Canteen Manager|Only the canteens given to them: menu, counter, orders, stock and costs.", "⚖️|Discipline Incharge|Sends students home, suspends, and decides class teachers' requests.", "🔬|Lab Assistant|Only the labs given to them: practicals, lending and counting.", "🪪|Staff|Basic staff role.", "📦|Store Keeper|The school store: receiving, giving out, counting and labels."]]
+  ["MADE BY YOUR SCHOOL", ["🍽️|Canteen Manager|Only the canteens given to them: menu, counter, orders, top-ups, stock and costs. Paying money out of a wallet or correcting it stays with somebody else.", "⚖️|Discipline Incharge|Conduct of the whole school: sends students home, suspends, and decides the requests of class teachers.", "🔬|Lab Assistant|Only the labs given to them: what is there, practicals, lending, receiving and counting. Taking things off the list for good stays with an admin.", "🪪|Staff|Seeded role: Staff", "📦|Store Keeper|The school store: receiving, giving out, counting and labels. Taking things off the list for good stays with an admin.", "🪪|teacher|Teaches assigned classes — attendance, homework, marks, behavior."]]
 ];
 ["Exam Coordinator", "Incharge"].forEach(r => { SF_ROLES[r] = "Teaches"; });
 ["Sub Accountant", "Gate Keeper", "Peon / Helper"].forEach(r => { SF_ROLES[r] = "Office and support"; });
 ["School Coordinator", "Plus 2 Coordinator"].forEach(r => { SF_ROLES[r] = "Leads the school"; });
-["Discipline Incharge", "Lab Assistant", "Store Keeper"].forEach(r => { SF_ROLES[r] = "Other roles"; });
+["Discipline Incharge", "Lab Assistant", "Store Keeper", "teacher"].forEach(r => { SF_ROLES[r] = "Other roles"; });
 const SF_CLASSES = ["X-A", "X-B", "IX-A", "IX-B", "IX-C", "VIII-A", "VIII-B", "VII-A", "VII-B", "VI-A", "VI-B", "V", "IV", "III", "II", "I", "ECD 2", "ECD 1", "Management-12A", "Management-12B", "Management-11A", "Management-11B", "Science-12 A", "Science-12 B", "Science-11 A", "Science-11 B", "Education-XII", "Education-XI", "Humanities-XII", "Humanities-XI", "Law-XI", "Law-XII"];
 const SF_FACULTIES = ["School K-10", "Management (+2)", "Science (+2)", "Education (+2)", "Humanities (+2)", "Law (+2)"];
+window.sfClassLabel = c => {
+  const f = ["Management", "Science", "Education", "Humanities", "Law"].find(x => c.startsWith(x));
+  return `${c} · ${f ? f + " (+2)" : "School K-10"}`;
+};
+window.sfNewPass = () => {
+  const [a, b] = crypto.getRandomValues(new Uint32Array(2));
+  return ["saral", "tara", "nadi", "phul", "kitab", "himal"][a % 6] + (10000 + b % 90000);
+};
 window.staffPage = function (p) {
   const plain = c => c.replace(/^Class /, "").replace(/ - /g, "-");
   if (!window.SF_DRAFT || window.SF_DRAFT.id !== p.id) {
@@ -942,7 +950,7 @@ window.staffPage = function (p) {
   }
   const d = window.SF_DRAFT, id = esc(p.id);
   const about = SF_CARDS.flatMap(g => g[1]).map(c => c.split("|")).find(c => c[1] === d.role);
-  const opens = d.role === "Class Teacher" ? "Opens Admissions, Analytics, Classes & Routine, Online Classes, Events, Exams, Homework, Leave, Library, Notices, Results, Students, Attendance, Behaviour, Discipline and Subjects." : about ? about[2] : "";
+  const opens = d.role === "Class Teacher" ? "Opens Admissions, Analytics, Classes & Routine, Online Classes, Events, Exams, Homework, Leave, Library, Notices, Results & Ledger, Students, Student Attendance, Student Behavior, Student Discipline (send home, suspend), Subjects." : about ? about[2] : "";
   const btn = (a, label, cls = "", extra = "") => `<button type="button" class="sd-btn ${cls}" data-action="${a}" data-id="${id}" ${extra}>${label}</button>`;
   const field = (k, label, extra = "") => `<label class="ad-field"><span>${label}</span><input class="sd-btn" name="${k}" value="${esc(p[k] || "")}" ${extra} /></label>`;
   const row = (title, text, control) => `<section class="sf-card sm-row"><div><h3>${title}</h3><p class="sd-muted">${text}</p></div>${control}</section>`;
@@ -956,18 +964,24 @@ window.staffPage = function (p) {
         <div><a class="sp-call" href="tel:${esc((p.mobile || "").replace(/[^0-9+]/g, ""))}">${esc(p.mobile)}</a></div></div></div>
     <section class="sf-card"><h3><span>Role: ${esc(d.role)}</span></h3><p class="sd-muted">${opens}</p>
       ${SF_CARDS.map(([title, cards]) => `<h4 class="sd-muted">${title}</h4><div class="sm-roles">${cards.map(c => { const [ic, name, text] = c.split("|"); return `<button type="button" class="sm-role ${d.role === name ? "is-on" : ""}" data-action="stf-role" data-id="${id}" data-role="${name}" aria-pressed="${d.role === name}"><span>${ic}</span><span><b>${name}</b><small>${text}</small></span></button>`; }).join("")}</div>`).join("")}
-      ${d.role === "Class Teacher" ? `<h4 class="sd-muted">CLASS TEACHER OF</h4><div class="sm-chips">${SF_CLASSES.map(c => btn("stf-class", c, d.classOf.includes(c) ? "is-on" : "", `data-class="${c}" aria-pressed="${d.classOf.includes(c)}"`)).join("")}</div>` : ""}
+      ${d.role === "Class Teacher" ? `<h4 class="sd-muted">CLASS TEACHER OF</h4><div class="sm-chips">${SF_CLASSES.map(c => btn("stf-class", sfClassLabel(c), d.classOf.includes(c) ? "is-on" : "", `data-class="${c}" aria-pressed="${d.classOf.includes(c)}"`)).join("")}</div>` : ""}
+      <p class="sm-note"><b>${esc(d.role)}:</b> ${opens}</p>
       <p class="sd-muted">Roles are saved as labels. They do not restrict anyone yet.</p>
       <div class="sp-row">${btn("stf-save", "Save role", "is-on", d.changed ? "" : "disabled")}${btn("stf-cancel", "Cancel")}</div>
       <button type="button" class="btn-link" data-action="stf-soon">Change access for this person only</button></section>
-    <form id="sm-form" data-id="${id}" class="sf-card"><h3><span>Details</span></h3><div class="ad-grid">
+    <form id="sm-form" data-id="${id}" class="sf-card" oninput="this.querySelector('[type=submit]').disabled=false"><h3><span>Details</span></h3><div class="ad-grid">
       ${field("name", "Full name", 'required pattern=".*\\S.*"')}${field("mobile", "Mobile number", 'required pattern="[0-9+\\- ]{7,15}"')}${field("email", "Email", 'type="email"')}${field("address", "Address")}</div>
       <h4 class="sd-muted">FACULTY</h4><div class="sm-chips">${SF_FACULTIES.map(f => `<label class="sm-fac"><input type="checkbox" name="faculties" value="${f}" ${faculties.includes(f) ? "checked" : ""} /><span>${f}</span></label>`).join("")}</div>
-      <p class="sd-muted">Email sign-in codes need a secure login, which is not set up yet.</p>
-      <button type="submit" class="sd-btn is-on">Save details</button></form>
-    ${row("App home", `The screens the staff app opens first. It does not change what ${esc(p.name)} may open.`, `<select id="sm-home" class="sd-btn" data-id="${id}" aria-label="App home">${["Automatic", "Class teacher", "Teacher", "Office"].map(x => `<option ${x === (p.home || "Automatic") ? "selected" : ""}>${x}</option>`).join("")}</select>`)}
-    ${row("Password", "Forgotten? This needs a secure login, which is not set up yet.", btn("stf-soon", "Set new password"))}
-    ${p.you ? "" : row("Left the school?", p.stopped ? "This account is marked as stopped. Saved records stay." : "Mark the account as stopped. Saved records stay.", p.stopped ? btn("stf-restore", "Restore account") : btn("stf-stop", "Hold to stop account", "sm-stop"))}
+      <div class="sm-2fa"><div>Ask for a code by email when signing in<small class="sd-muted">Needs an email address. Works once secure login is set up.</small></div><input type="checkbox" role="switch" aria-label="Ask for a code by email" disabled /></div>
+      <button type="submit" class="sd-btn is-on" disabled>Save details</button></form>
+    ${row("App home", `The screens the staff app opens first. It does not change what ${esc(p.name)} may open.`, `<select id="sm-home" class="sd-btn" data-id="${id}" aria-label="App home">${["Automatic", "Admin", "Principal or head teacher", "Coordinator", "Teacher", "Class teacher", "Accountant", "Exam coordinator", "Nurse", "Gate keeper", "Librarian", "Front desk", "Bell keeper", "Helper"].map(x => `<option value="${x}" ${x === (p.home || "Automatic") ? "selected" : ""}>${x === "Automatic" ? `Automatic (${esc(p.role.charAt(0) + p.role.slice(1).toLowerCase())})` : x}</option>`).join("")}</select>`)}
+    <section class="sf-card"><h3>Password</h3><p class="sd-muted">Forgotten? Set a new one and give it to them.</p>
+      <label class="ad-field" for="sm-pass"><span>Password</span></label>
+      <div class="sm-pass"><input class="sd-btn" id="sm-pass" autocomplete="off" value="${sfNewPass()}" /><button type="button" class="sd-btn" onclick="document.getElementById('sm-pass').value=sfNewPass()">↻ New</button></div>
+      <small class="sd-muted">Keep this one, or type your own. ${STATE.passwords?.[p.id] ? "A password was saved on " + STATE.passwords[p.id].at + "." : "No password saved yet."} Nobody signs in with it until logins are added.</small>
+      <div class="sp-row">${`<button type="button" class="sd-btn is-on" onclick="SA.setPassword('${id}')">Save password</button>`}<button type="button" class="sd-btn" onclick="document.getElementById('sm-pass').value=sfNewPass()">Cancel</button></div></section>
+    ${p.you ? "" : row("Delete user", "Removes this person for good. To keep their records, stop the account instead.", `<button type="button" class="sd-btn sm-stop" onclick="SA.deleteUser('${id}')">Delete user</button>`)}
+    ${p.you ? "" : row("Left the school?", p.stopped ? "This account is marked as stopped. Saved records stay." : "Stop the account. They are signed out, and everything they saved stays. (Preview only: there is no sign-in yet.)", p.stopped ? btn("stf-restore", "Restore account") : btn("stf-stop", "Hold to stop account", "sm-stop"))}
   </div></div>`;
 };
 const sfDirectory = window.VIEWS[window.SF_ROUTE];

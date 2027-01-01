@@ -1894,3 +1894,44 @@ html.dark-look dialog.is-student { filter: none; }
 .sm-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; align-items: center; }
 .sm-row h3 { margin: 0; } .sm-row p { margin: 4px 0 0; }
 .sm-stop { color: #ff6b81; touch-action: none; user-select: none; }
+
+.sm-note { background: #1e2823; border-radius: 8px; padding: 10px 14px; }
+.sm-2fa { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 14px 0; }
+.sm-2fa small { display: block; }
+.sm-pass { display: flex; gap: 8px; margin: 4px 0 6px; }
+.sm-pass input { flex: 1; min-width: 0; justify-content: flex-start; cursor: text; font-family: monospace; }
+.sm-2fa input { appearance: none; flex: none; width: 44px; height: 24px; border-radius: 999px; background: radial-gradient(circle at 12px 12px, #93a29b 8px, #2c3833 9px); }
+.sm-row { flex-wrap: nowrap; align-items: center; } .sm-row select { flex: none; max-width: 50%; }
+.sm-row select#sm-home { flex: 0 1 420px; }
+#sm-home:focus { border: 2px solid #4fd1a1; }
+@media (max-width: 600px) { .sm-row { flex-wrap: wrap; } .sm-row select { max-width: 100%; } .sm-row select#sm-home { flex: 1 1 100%; } }
+.pc-av { width: 44px; height: 44px; flex: none; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: #10261d; color: #4fd1a1; font-weight: 700; }
+.pc-row { display: flex; width: 100%; gap: 12px; align-items: center; background: none; border: 0; border-bottom: 1px solid #26312c; padding: 10px 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pc-name { flex: 1; min-width: 0; } .pc-name small { display: block; }
+.pc-empty { text-align: center; padding: 36px; } .pc-empty span { display: block; font-size: 2rem; }
+.pc-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.pc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.pc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 0 14px; }
+.pc-line { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #26312c; }
+.pc-field { margin: 16px 0; } .pc-field > .sd-btn { display: flex; width: 100%; margin-top: 6px; justify-content: flex-start; }
+.pc-req { color: #ff6b81; }
+.pc-date { display: grid; grid-template-columns: 30px repeat(3, minmax(0, 1fr)); gap: 8px; align-items: center; margin-top: 8px; }
+.pc-seg { display: flex; gap: 8px; margin-top: 6px; } .pc-field .pc-seg label { flex: 1; }
+.pc-seg input { position: absolute; opacity: 0; }
+.pc-seg label span { display: block; text-align: center; padding: 14px; border: 1px solid #2c3833; border-radius: 10px; cursor: pointer; }
+.pc-seg input:checked + span { background: #0b7a55; } .pc-seg input:focus-visible + span { outline: 2px solid #4fd1a1; }
+#pc-form ~ .pc-bar .pc-seg { margin: 0; }
+progress { width: 100%; height: 10px; accent-color: #17996c; margin: 10px 0; }
+.ra-wrap { max-width: 1550px; margin: 0 auto; }
+.ra-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.ra-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ra-search { display: flex; width: 100%; justify-content: flex-start; margin: 10px 0; cursor: text; }
+.ra-scroll { overflow: auto; } .ra-perms { max-height: 60vh; }
+.ra-table { width: 100%; border-collapse: collapse; }
+.ra-table th, .ra-table td { padding: 12px 10px; border-bottom: 1px solid #26312c; text-align: center; white-space: nowrap; }
+.ra-table :is(th, td):first-child { text-align: left; }
+.ra-table thead th { position: sticky; top: 0; background: #1e2823; }
+.ra-table .ra-desc { text-align: left; max-width: 0; width: 60%; min-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.ra-name { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.ra-tag { background: #24184a; color: #c4b5fd; border-radius: 999px; padding: 2px 10px; font-size: .75rem; font-style: normal; margin-left: 8px; }
+.ra-table input { width: 18px; height: 18px; accent-color: #17996c; }

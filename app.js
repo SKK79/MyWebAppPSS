@@ -890,7 +890,7 @@
             <section class="acc-box"><h3 class="card-title">Name</h3>${field("Full name", "name", u.name, 'required pattern=".*\\S.*"')}</section>
             <section class="acc-box"><h3 class="card-title">Sign-in</h3>
               <p class="lb-muted">Secure sign-in and email codes are not set up yet. These details are saved in this browser only.</p>
-              ${field("Phone number", "phone", u.phone || "9800000000", 'required pattern="[0-9+\\- ]{7,15}"')}
+              ${field("Phone number", "phone", u.phone || "9766388756", 'required pattern="[0-9+\\- ]{7,15}"')}
               ${field("Email", "email", u.email, 'type="email" required')}
             </section>
             <section class="acc-box"><h3 class="card-title">Password</h3>
