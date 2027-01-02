@@ -1963,3 +1963,19 @@ progress { width: 100%; height: 10px; accent-color: #17996c; margin: 10px 0; }
   body.pm-printing .pm-sheet.printing { position: absolute; inset: 0 0 auto; border: 0; }
   body.pm-printing .pm-sheet .no-print { display: none !important; }
 }
+.ra-table td .sd-btn { padding: 6px 8px; min-height: 0; } #su-table .ra-table th, #su-table .ra-table td { padding-left: 6px; padding-right: 6px; }
+.su-form { max-width: 840px; margin: 0 auto; }
+.su-card .ad-field { margin-bottom: 14px; }
+.su-card .ad-field > .sd-btn { width: 100%; justify-content: flex-start; }
+.su-card .sd-btn:disabled { opacity: .55; }
+.su-active { display: flex; gap: 14px; align-items: center; padding: 14px; border: 1px solid #2c3833; border-radius: 10px; cursor: pointer; }
+.su-active input { width: 24px; height: 24px; flex: none; accent-color: #0b7a55; } .su-active small { display: block; }
+.su-foot { display: flex; justify-content: flex-end; gap: 10px; }
+.su-card .ad-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; align-items: start; } @media (max-width: 600px) { .su-card .ad-grid { grid-template-columns: 1fr; } }
+.sx-pic { background: #fff; color: #333; border-radius: 10px; min-height: 110px; display: grid; place-items: center; padding: 8px; margin: 8px 0; } .sx-pic img { max-width: 100%; max-height: 150px; }
+.sx-drop { display: grid; gap: 8px; justify-items: center; text-align: center; border: 2px dashed #3a4942; border-radius: 12px; padding: 28px 12px; cursor: pointer; } .sx-drop input { max-width: 100%; }
+.sx-paper { background: #fff; color: #17201c; text-align: center; padding: 16px; border-radius: 10px; border-bottom: 4px solid; overflow-wrap: anywhere; } .sx-paper h2 { color: inherit; }
+.sx-warn { background: #2a1c0e; color: #fcd34d; padding: 12px; border-radius: 10px; }
+.sx-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; } .sx-types .sd-btn { justify-content: center; text-align: center; height: auto; padding: 12px; }
+.sx-filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; } .sx-filters > * { flex: 1 1 160px; min-width: 0; }
+.sx-log td { text-align: left; white-space: normal; } .sx-log th { text-align: left; }

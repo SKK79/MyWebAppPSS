@@ -1,6 +1,6 @@
 // Lets the app open without internet. Network first, so updates arrive.
-const CACHE = "school-app-v4";
-const FILES = ["./", "app.js", "assets/school-logo.jpg", "config.js", "data.js", "icons.js", "index.html", "login.css", "login.js", "manifest.webmanifest", "styles.css", "views-academics.js", "views-campus.js", "views-core.js", "views-profile.js", "views-roles.js", "views-exams.js", "views-papers.js", "views-super.js"];
+const CACHE = "school-app-v4-setup8";
+const FILES = ["./", "nepali-date.js", "views-setup.js", "views-setup2.js", "read-excel.js", "app.js", "assets/school-logo.jpg", "config.js", "data.js", "icons.js", "index.html", "login.css", "login.js", "manifest.webmanifest", "styles.css", "views-academics.js", "views-campus.js", "views-core.js", "views-profile.js", "views-roles.js", "views-exams.js", "views-papers.js", "views-super.js"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))));
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
