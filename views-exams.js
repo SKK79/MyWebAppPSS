@@ -3,7 +3,9 @@
   const DASH = "exams-dashboard", SETUP = "exams-setup";
   const MONTHS = ["Baishakh", "Jestha", "Ashadh", "Shrawan", "Bhadra", "Ashwin", "Kartik", "Mangsir", "Poush", "Magh", "Falgun", "Chaitra"];
   const TODAY = "16 Poush 2083";
-  const FAC = ["School K-10", "Science (+2)", "Management (+2)", "Humanities (+2)", "Education (+2)", "Law (+2)"];
+  const FAC = ["School K-10", "Management (+2)", "Science (+2)", "Education (+2)", "Humanities (+2)", "Law (+2)"];
+  const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => String(from + i));
+  const SESSIONS = range(2070, 2095), DATE_YEARS = range(2072, 2095);
   const MODS = ["Exam Model Old", "For Class EDC to 3", "For Class 4 to 8", "For Class 9 to 12"];
   const ui = { fac: "School K-10", year: "2083", q: "", list: false, tab: "terms", quick: false, key: "no", dir: 1, mod: MODS[0], draft: null };
   const num = d => { const [day, m, y] = d.split(" "); return y * 10000 + MONTHS.indexOf(m) * 100 + Number(day); };
@@ -20,7 +22,7 @@
   const status = t => num(TODAY) < num(t.start) ? "Upcoming" : num(TODAY) <= num(t.end) ? "In progress" : num(TODAY) < num(t.result) ? "Grading" : "Published";
   const btn = (a, label, cls = "", extra = "") => `<button type="button" class="sd-btn ${cls}" data-ex="${a}" ${extra}>${label}</button>`;
   const pick = (name, list, now, label) => `<select class="sd-btn sd-sel" data-exsel="${name}" aria-label="${label}">${list.map(x => `<option value="${x}" ${x === now ? "selected" : ""}>${name === "year" && ui.route === DASH ? `${x}/${String(+x + 1).slice(2)}` : x}</option>`).join("")}</select>`;
-  const filters = extra => `${pick("fac", FAC, ui.fac, "Faculty")}${pick("year", ["2082", "2083", "2084"], ui.year, "Session")}${extra || ""}`;
+  const filters = extra => `${pick("fac", FAC, ui.fac, "Faculty")}${pick("year", SESSIONS, ui.year, "Session")}${extra || ""}`;
   const head = (title, text, action) => `<div class="ad-head"><div><h2>${title}</h2><p class="sd-muted">${text}</p></div>${action || ""}</div>`;
   const empty = (title, text, action) => `<div class="ex-empty"><b>${title}</b><p class="sd-muted">${text}</p>${action}</div>`;
   const table = (cols, rows) => `<div class="table-wrapper" tabindex="0"><table class="data-table ar-table"><thead><tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -76,8 +78,31 @@
       <div class="sf-card sm-row"><span>${ui.draft ? "You have unsaved changes." : "All classes are saved."}</span>${btn("save-classes", "💾 Save", "is-on")}</div>`;
   }
 
+  const star = '<i class="ad-star">*</i>';
+  const options = (list, now, first) => (first ? `<option value="">${first}</option>` : "") + list.map(x => `<option ${x === now ? "selected" : ""}>${x}</option>`).join("");
+  const field = (label, control, required = true) => `<label class="ad-field"><span>${label}${required ? star : ""}</span>${control}</label>`;
+  const bsDate = (name, label) => `<fieldset class="ex-date"><legend>${label}${star}</legend>
+    <select class="sd-btn" name="${name}D" required aria-label="${label}: day">${options(range(1, 32), "", "Day")}</select>
+    <select class="sd-btn" name="${name}M" required aria-label="${label}: month">${options(MONTHS, "", "Month")}</select>
+    <select class="sd-btn" name="${name}Y" required aria-label="${label}: year">${options(DATE_YEARS, "", "Year")}</select></fieldset>`;
+  const box = (title, body) => `<section class="sf-card"><h3><span>${title}</span></h3><div class="ad-grid">${body}</div></section>`;
+
+  function addTerm() {
+    const next = Math.max(0, ...terms().map(t => t.no)) + 1;
+    return `<div class="sd-page"><form id="ex-term" class="ex-form">
+      ${head("Add New Term", "Create a terminal exam for one faculty and academic session.", btn("term-list", "← Exam Term List"))}
+      ${box("Faculty and session", field("Faculty", `<select class="sd-btn" name="fac" required>${options(FAC, ui.fac, "Select Faculty *")}</select>`) + field("Academic session", `<select class="sd-btn" name="year" required>${options(SESSIONS, ui.year)}</select>`))}
+      ${box("Term", field("Terminal exam number", `<input class="sd-btn" name="no" type="number" min="1" value="${next}" required />`) + field("Terminal exam name", `<input class="sd-btn" name="name" placeholder="Terminal Exam Name *" required pattern=".*\\S.*" />`)
+        + field("Annual weightage (%)", `<input class="sd-btn" name="weight" type="number" min="0" max="100" value="100" required />`) + field("Exam type", `<select class="sd-btn" name="type">${options(["Internal Exam", "External Exam"])}</select>`, false))}
+      ${box("Dates (B.S.)", bsDate("start", "Exam start date") + bsDate("end", "Exam end date") + bsDate("result", "Exam result date") + field("Exam result time", `<input class="sd-btn" name="time" type="time" required />`))}
+      <section class="sf-card sm-row"><span class="ex-error" role="status">Enter the term number and name to save.</span>
+        <span class="sd-bar">${btn("term-list", "Close")}<button type="submit" class="sd-btn is-on" disabled>Save term</button></span></section>
+    </form></div>`;
+  }
+
   VIEWS[SETUP] = () => {
     ui.route = SETUP;
+    if (ui.adding) return addTerm();
     return `<div class="sd-page"><div class="sf-tabs ar-tabs">${[["terms", "📁 Exam Terms"], ["results", "✅ Result Setup"], ["classes", "▦ Class Modules"]].map(([k, t]) => `<button type="button" class="${ui.tab === k ? "is-on" : ""}" data-ex="tab" data-tab="${k}">${t}</button>`).join("")}</div>
       ${ui.tab === "terms" ? termsTab() : ui.tab === "results" ? resultsTab() : classesTab()}</div>`;
   };
@@ -87,9 +112,10 @@
   const datePattern = `\\d{1,2} (${MONTHS.join("|")}) 20\\d\\d`;
   const input = (name, label, value = "", extra = "required") => `<label>${label}<input name="${name}" value="${value}" ${extra} /></label>`;
   const dateInput = (name, label) => input(name, `${label} (e.g. ${TODAY})`, "", `required pattern="${datePattern}"`);
-  const select = (name, label, list) => `<label>${label}<select name="${name}">${list.map(x => `<option>${x}</option>`).join("")}</select></label>`;
+  const select = (name, label, list, now) => `<label>${label}<select name="${name}">${list.map(x => `<option ${x === now ? "selected" : ""}>${x}</option>`).join("")}</select></label>`;
   const open = (title, kind, body) => {
-    dlg.innerHTML = `<form data-kind="${kind}"><h3>${title}</h3><p>${esc(ui.fac)} · ${ui.year}</p>${body}<p class="ex-error" role="alert"></p><div><button type="button" data-ex="close">Cancel</button><button type="submit">Save</button></div></form>`;
+    dlg.classList.remove("side");
+    dlg.innerHTML = `<form data-kind="${kind}"><h3>${title}</h3>${kind === "result" ? "" : `<p>${esc(ui.fac)} · ${ui.year}</p>`}${body}<p class="ex-error" role="alert"></p><div><button type="button" data-ex="close">Cancel</button><button type="submit">Save</button></div></form>`;
     dlg.showModal();
   };
 
@@ -98,8 +124,15 @@
     if (!b) return;
     const a = b.dataset.ex;
     if (a === "close") return dlg.close();
-    if (a === "add-term") return open("Add Term Exam", "term", input("no", "Number", terms().length + 1, 'type="number" min="1" required') + input("name", "Name") + input("weight", "Final weightage (%)", 100, 'type="number" min="0" max="100" required') + dateInput("start", "Start date") + dateInput("end", "End date") + dateInput("result", "Result date") + input("time", "Result time", "10:00", 'type="time" required') + select("entry", "Mark entry", ["Enabled", "Disabled"]) + select("type", "Exam type", ["Internal Exam", "Board Exam"]));
-    if (a === "add-result") return open("Add Result Module", "result", input("name", "Name") + dateInput("date", "Publish date") + input("schema", "Main evaluation schema") + select("sheet", "Grade sheet", ["Standard", "Detailed"]) + select("entry", "Mark entry", ["Enabled", "Disabled"]));
+    if (a === "add-term") { ui.adding = true; ui.tab = "terms"; go(SETUP); return scrollTo(0, 0); }
+    if (a === "term-list") { ui.adding = false; return go(SETUP); }
+    if (a === "add-result") {
+      open("Add Result", "result", select("fac", "Select Faculty", FAC, ui.fac) + select("year", "Select Academic Session", SESSIONS, ui.year) + select("mod", "Select Exam Module", MODS, ui.mod)
+        + input("name", "Result Title") + input("date", "Result Publish Date (B.S.)", "", 'required placeholder="2083/10/06" pattern="20(7[2-9]|8\\d|9[0-5])/(0[1-9]|1[0-2])/(0[1-9]|[12]\\d|3[0-2])"')
+        + select("sheet", "Select Grade Sheet", ["CDC 2079 Internal Evaluation", "Standard Grade Sheet"]) + '<label class="ex-check"><input type="checkbox" name="entry" checked /> Enable Mark Entry</label>');
+      dlg.classList.add("side");
+      return;
+    }
     if (a === "units") return alert("Theme / Units is not built yet. Send its screenshot.");
     if (a === "tab") { ui.tab = b.dataset.tab; return ui.route === SETUP ? draw() : go(SETUP); }
     if (a === "grid" || a === "list") ui.list = a === "list";
@@ -118,7 +151,7 @@
     if (row.start && (num(row.end) < num(row.start) || num(row.result) < num(row.end))) { dlg.querySelector(".ex-error").textContent = "Dates must be in order: start, end, result."; return; }
     const d = data(), kind = e.target.dataset.kind;
     if (kind === "term") d.terms.push({ ...row, no: +row.no, weight: +row.weight, id: `T${Date.now()}`, fac: ui.fac, year: ui.year });
-    else d.results.push({ ...row, fac: ui.fac, year: ui.year, mod: ui.mod });
+    else { d.results.push({ ...row, schema: "—", entry: row.entry ? "Enabled" : "Disabled" }); Object.assign(ui, { fac: row.fac, year: row.year, mod: row.mod }); }
     store(d);
     dlg.close();
     draw();
@@ -138,7 +171,29 @@
       store(d);
     }
   });
+  document.addEventListener("click", e => {
+    if (e.target.closest(".sidebar [data-route]")) ui.adding = false;
+  }, true);
+
+  document.addEventListener("submit", e => {
+    if (e.target.id !== "ex-term") return;
+    e.preventDefault();
+    e.stopPropagation();
+    const f = Object.fromEntries([...new FormData(e.target)].map(([k, v]) => [k, v.trim()]));
+    const [start, end, result] = ["start", "end", "result"].map(k => `${f[k + "D"]} ${f[k + "M"]} ${f[k + "Y"]}`);
+    const d = data();
+    const error = num(end) < num(start) || num(result) < num(end) ? "Dates must be in order: start, end, result."
+      : d.terms.some(t => t.fac === f.fac && t.year === f.year && t.no === +f.no) ? "This term number already exists for the faculty and session." : "";
+    if (error) { e.target.querySelector(".ex-error").textContent = error; return; }
+    d.terms.push({ id: `T${Date.now()}`, fac: f.fac, year: f.year, no: +f.no, name: f.name, weight: +f.weight, type: f.type, time: f.time, entry: "Enabled", start, end, result });
+    store(d);
+    Object.assign(ui, { fac: f.fac, year: f.year, adding: false });
+    go(SETUP);
+  }, true);
+
   document.addEventListener("input", e => {
+    const form = e.target.closest("#ex-term");
+    if (form) form.querySelector("[type=submit]").disabled = !(form.no.value && form.elements.name.value.trim());
     if (e.target.id !== "ex-q") return;
     ui.q = e.target.value;
     document.getElementById("ex-cards").innerHTML = cards();
