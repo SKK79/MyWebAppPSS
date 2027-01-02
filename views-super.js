@@ -18,7 +18,7 @@ const label = x => Array.isArray(x) ? x.join(" · ") : [x.name || x.title || x.s
 const btn = (text, call, cls = "") => `<button type="button" class="sd-btn ${cls}" onclick="SA.${call}">${text}</button>`;
 window.VIEWS[R] = () => {
   const head = `<div class="sd-page"><div class="sm-wrap"><h2>Super Admin</h2>`;
-  if (!isSuper()) return head + `<p class="sd-muted">Only Sunil Kumar Kharel can use this page.</p></div></div>`;
+  if (!isSuper()) return head + `<p class="sd-muted">Only Demo Admin can use this page.</p></div></div>`;
   return head + `<p class="sd-muted">Delete users and records. Download a backup first, because deleting cannot be undone.</p>
   <p>${btn("⬇ Download backup", "backup()", "is-on")}</p>
   <section class="sf-card"><label class="ad-field"><span>What do you want to manage?</span><select class="sd-btn" onchange="SA.pick(this.value)">${keys().map(k => `<option value="${k}" ${k === key ? "selected" : ""}>${title(k)} (${items(k).length})</option>`).join("")}</select></label>
@@ -87,7 +87,7 @@ const addRoles = () => (STATE.customRoles || []).forEach(r => {
   if (!SF_CARDS[3][1].some(c => c.split("|")[1] === name)) SF_CARDS[3][1].push(`🪪|${name}|${esc((r.text || "Added role").replace(/\|/g, "/"))}`);
 });
 // everyone except the Super Admin can look at the staff list but not manage it
-const denied = () => `<div class="card"><p>Only the Super Admin (Sunil Kumar Kharel) can manage staff, roles and passwords.</p></div>`;
+const denied = () => `<div class="card"><p>Only the Super Admin (Demo Admin) can manage staff, roles and passwords.</p></div>`;
 [SF_ROUTE, "staff-roles", "staff-profile-changes"].forEach(route => {
   const view = window.VIEWS[route];
   window.VIEWS[route] = () => {

@@ -317,10 +317,10 @@ window.VIEWS["my-leave"] = function () {
 
 // My Work → My Exam Duties (days are in Poush 2083; 16 Poush = 31 Dec 2026)
 window.EXAM_DUTIES = [
-  { day: 16, room: "302", help: "Sudarshan Simkhada", items: ["2|Mathematics|1", "3|Mathematics|2", "4|Mathematics|1", "6B|Mathematics|1", "7B|Mathematics|14", "8A|Mathematics|1", "9A|Mathematics|14", "10A|Mathematics|3", "LKG|Mathematics|2"] },
-  { day: 19, room: "301", help: "INU PAHADI", items: ["9A|Social Studies|2"] },
-  { day: 20, room: "Room 2", help: "Ramchandra Pokharel", items: ["6B|Health, Physical and Creative Arts|1", "9A|Optional-I Economics|14", "9A|Optional-I Mathematics|14"] },
-  { day: 22, room: "305", help: "Upendra Bohara", items: ["8|Optional Mathematics|14", "8|Social Studies & Human Value Edu.|14", "9|Optional-II Computer Science|1"] }
+  { day: 16, room: "302", help: "Helper One", items: ["2|Mathematics|1", "3|Mathematics|2", "4|Mathematics|1", "6B|Mathematics|1", "7B|Mathematics|14", "8A|Mathematics|1", "9A|Mathematics|14", "10A|Mathematics|3", "LKG|Mathematics|2"] },
+  { day: 19, room: "301", help: "Helper Two", items: ["9A|Social Studies|2"] },
+  { day: 20, room: "Room 2", help: "Helper Three", items: ["6B|Health, Physical and Creative Arts|1", "9A|Optional-I Economics|14", "9A|Optional-I Mathematics|14"] },
+  { day: 22, room: "305", help: "Helper Four", items: ["8|Optional Mathematics|14", "8|Social Studies & Human Value Edu.|14", "9|Optional-II Computer Science|1"] }
 ];
 
 window.VIEWS["my-exam-duties"] = function () {
@@ -529,7 +529,7 @@ window.VIEWS["my-profile"] = function () {
         </label>
         <div class="pf-grow"><h2 class="greeting-title">${esc(u.name)}</h2>
           <p class="lb-muted">admin · ${esc(window.STATE.school.name)}</p>
-          <p class="lb-muted">${esc(u.phone || "9766388756")} · ${esc(u.email)}</p></div>
+          <p class="lb-muted">${esc(u.phone || "9800000001")} · ${esc(u.email)}</p></div>
         <div class="pf-finish">
           <div class="progress-ring" style="--pct:${pct}"><div class="progress-ring-inner">${pct}%</div></div>
           <div><strong>Finish your profile</strong><br><button class="btn btn-primary" data-action="pf-continue">Continue</button></div>
@@ -766,7 +766,7 @@ window.admTable = function () {
     ${page(ui.page - 1, "‹", ui.page === 1)}${Array.from({ length: pages }, (_, i) => page(i + 1, i + 1)).join("")}${page(ui.page + 1, "›", ui.page === pages)}</span></div></div>`;
 };
 window.admRequests = function () {
-  const ui = window.AR, link = "https://aicup.online/admissionform/1";
+  const ui = window.AR, link = "https://example.com/admissionform";
   const tab = (id, t) => `<button type="button" class="${ui.tab === id ? "is-on" : ""}" data-action="ar-tab" data-tab="${id}">${t}</button>`;
   const head = `<div class="sf-tabs ar-tabs">${tab("req", "👤 Admission Requests")}${tab("mail", "✉️ Admission Email")}</div>`;
   if (ui.tab === "mail") return `<div class="sd-page">${head}<form id="ar-mail-form" class="sf-card"><h3><span>Admission email</span></h3>
@@ -893,7 +893,7 @@ window.SF = { q: "", group: "All" };
 window.SF_ROLES = { "Class Teacher": "Teaches", Accountant: "Office and support", Nurse: "Office and support", Administrator: "Leads the school", Principal: "Leads the school", "Vice Principal": "Leads the school", Teacher: "Other roles", Staff: "Other roles", "Canteen Manager": "Other roles" };
 const SF_GROUPS = ["Teaches", "Office and support", "Leads the school", "Other roles"];
 window.sfList = () => window.STATE.staffList || [
-  { id: "S-0", name: "Sunil Kumar Kharel", mobile: "9766388756", role: "Administrator", classes: "Class VI - A", you: true },
+  { id: "S-0", name: "Demo Admin", mobile: "9800000001", role: "Administrator", classes: "Class VI - A", you: true },
   ...[["Sample Teacher One", "Class Teacher", "Class I"], ["Sample Teacher Two", "Class Teacher", "Class VI - B"], ["Sample Teacher Three", "Class Teacher", ""], ["Sample Accountant", "Accountant", ""], ["Sample Nurse", "Nurse", ""], ["Sample Principal", "Principal", ""], ["Sample Vice Principal", "Vice Principal", ""], ["Sample Teacher Four", "Teacher", "Class VII - A"], ["Sample Teacher Five", "Teacher", "Class Science-11 A, Class Science-12 A"], ["Sample Helper", "Staff", ""], ["Sample Canteen Manager", "Canteen Manager", ""]]
     .map(([name, role, classes], i) => ({ id: `S-${i + 1}`, name, role, classes, mobile: `98000001${String(i).padStart(2, "0")}` }))
 ];

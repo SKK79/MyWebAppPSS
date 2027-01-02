@@ -35,7 +35,7 @@ window.VIEWS.home = function () {
       <span class="hm-grow"><strong>Finish your profile, ${profilePercent()}%</strong><small>Next: About you. It takes a few minutes.</small></span>
       <button type="button" class="icon-btn" data-action="dismiss-setup" aria-label="Dismiss">${icon("x")}</button>
     </div>`}
-    ${card("store-orders", "store", "<strong>2 orders wait for you</strong><small>Approve: 2 RJ45 Jack, Er. Kamal Shrestha</small>")}
+    ${card("store-orders", "store", "<strong>2 orders wait for you</strong><small>Approve: 2 RJ45 Jack, Sample Office</small>")}
     ${card("canteen-today", "utensils", "<small>Canteen, sold today</small><strong class='hm-big'>Rs 1,100</strong><small>15 orders. Rs 690 in the khatas</small>", "<span class='hm-spark'></span>")}
     ${card("my-exam-duties", "users", "<strong>Exam duty: 302</strong><small>Today, 11:00-14:00</small>")}
     <div class="chip-row">
